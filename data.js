@@ -4,8 +4,7 @@
 const SITE = {
   name: "Y Pages",
   email: "zellist.ca@gmail.com", // new listing requests are addressed here
-  api: "https://script.google.com/macros/s/AKfycbysakARtJDaAnZOeoP8vrKmB8Pyrfu362Cpq7u_B1HPDcOVt-4XzEMU4KWR3h7Z-2uc/exec",                    // paste your Google Apps Script web app link here (see README)
-  sampleData: false            // set to false when you go live: hides the sample note
+  api: "https://script.google.com/macros/s/AKfycbysakARtJDaAnZOeoP8vrKmB8Pyrfu362Cpq7u_B1HPDcOVt-4XzEMU4KWR3h7Z-2uc/exec
 };
 
 // icon: home, food, basket, plane, tooth, coins, scale, tools
