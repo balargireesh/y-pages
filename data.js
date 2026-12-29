@@ -39,11 +39,8 @@ const LISTINGS = [
 
 // Dates are YYYY-MM-DD. Past events disappear on their own.
 // Optional extra: link: "https://..."
-const EVENTS = [
-  { date: "2027-01-16", name: "Sample New Year Gathering", place: "Surrey, BC" },
-  { date: "2027-02-13", name: "Sample Music Night",        place: "Toronto, ON" },
-  { date: "2027-04-17", name: "Sample Vishu Celebration",  place: "Calgary, AB" }
-];
+// Example: { date: "2027-04-17", name: "Vishu Celebration", place: "Calgary, AB" }
+const EVENTS = [];
 
 // answer is the position of the correct option, counting from 0.
 const QUIZ = [
