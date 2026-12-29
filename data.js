@@ -4,7 +4,8 @@
 const SITE = {
   name: "Y Pages",
   email: "zellist.ca@gmail.com", // new listing requests are addressed here
-  api: "https://script.google.com/macros/s/AKfycbysakARtJDaAnZOeoP8vrKmB8Pyrfu362Cpq7u_B1HPDcOVt-4XzEMU4KWR3h7Z-2uc/exec
+  api: "https://script.google.com/macros/s/AKfycbysakARtJDaAnZOeoP8vrKmB8Pyrfu362Cpq7u_B1HPDcOVt-4XzEMU4KWR3h7Z-2uc/exec",
+  sampleData: false
 };
 
 // icon: home, food, basket, plane, tooth, coins, scale, tools
