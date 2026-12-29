@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Y Pages admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Baloo+Chettan+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="index.html">Y Pages</a>
+      <div class="btns"><a href="index.html" style="color:#fff">View site</a><button class="btn" id="signOut" hidden>Sign out</button></div>
+    </div>
+  </header>
+  <main class="wrap admin">
+    <p class="notice" id="notice" hidden></p>
+    <form id="loginForm" hidden>
+      <h1>Admin sign in</h1>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn main">Sign in</button>
+    </form>
+    <p class="status" id="status" role="status"></p>
+
+    <div id="panel" hidden>
+      <section>
+        <h2 id="reqTitle">Requests</h2>
+        <ul class="rows" id="requests"></ul>
+      </section>
+      <section id="editor">
+        <h2 id="formTitle">Add a business</h2>
+        <form id="bizForm">
+          <label>Business name <input name="name" required maxlength="120"></label>
+          <label>Category <select name="category" id="category"></select></label>
+          <label>City <input name="city" required maxlength="80" placeholder="Abbotsford, BC"></label>
+          <label>Phone <input name="phone" type="tel" required maxlength="30"></label>
+          <label>Website (optional) <input name="website" maxlength="300" placeholder="https://"></label>
+          <label>WhatsApp number (optional) <input name="whatsapp" maxlength="30" placeholder="16045550100"></label>
+          <label class="wide">What they offer <textarea name="about" rows="3" required maxlength="600"></textarea></label>
+          <label class="wide"><input type="checkbox" name="featured">Featured, shown first</label>
+          <div class="btns wide"><button class="btn main" id="saveBtn">Add business</button><button class="btn" type="button" id="cancel" hidden>Cancel</button></div>
+        </form>
+      </section>
+      <section>
+        <h2 id="liveTitle">On the site</h2>
+        <label>Find a business <input id="find" type="search"></label>
+        <ul class="rows" id="live"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

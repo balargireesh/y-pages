@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y Pages: Malayali businesses in Canada</title>
+  <meta name="description" content="Find Malayali-owned businesses, services and events across Canada.">
+  <meta property="og:title" content="Y Pages: Malayali businesses in Canada">
+  <meta property="og:description" content="Find Malayali-owned businesses, services and events across Canada.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1B3C9B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B3C9B'/%3E%3Cpath d='M6 9h20v6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2z' fill='%23FFC928'/%3E%3Cpath d='M9 20h14v6H9z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Baloo+Chettan+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#listings">Skip to listings</a>
+  <p class="sample-note" id="sampleNote" hidden>Preview: every business and event shown here is a made-up sample.</p>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#home" data-site-name>Y Pages</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="#categories">Categories</a>
+        <a href="#listings">Listings</a>
+        <a href="#events">Events</a>
+        <a href="#quiz">Quiz</a>
+        <a class="nav-cta" href="#add">List your business</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap">
+        <p class="hero-ml" lang="ml">കാനഡയിലെ മലയാളി ബിസിനസുകൾ</p>
+        <h1>Whatever you need, there’s a Malayali nearby who does it.</h1>
+        <form class="board" id="searchForm" role="search">
+          <label>I need
+            <input id="q" type="search" placeholder="a realtor, sadya, tax" autocomplete="off">
+          </label>
+          <label>in
+            <select id="city"></select>
+          </label>
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="street" id="categories" aria-labelledby="catTitle">
+      <div class="wrap">
+        <h2 id="catTitle">Walk down the street</h2>
+        <p class="lede">Pick a shop to see everyone who does that work.</p>
+        <div class="shops" id="shops"></div>
+      </div>
+      <div class="road" aria-hidden="true"></div>
+    </section>
+
+    <section class="wrap block" id="listings" aria-labelledby="listTitle">
+      <div class="list-head">
+        <div>
+          <h2 id="listTitle">All businesses</h2>
+          <p class="lede" id="count" aria-live="polite"></p>
+        </div>
+        <button class="plain" id="clear" hidden>Clear filters</button>
+      </div>
+      <ul class="listings" id="results"></ul>
+      <button class="more" id="more" hidden>Show more</button>
+    </section>
+
+    <section class="events" id="events" aria-labelledby="evTitle">
+      <div class="wrap">
+        <h2 id="evTitle">Coming up</h2>
+        <ul id="eventList"></ul>
+      </div>
+    </section>
+
+    <section class="wrap block quiz" id="quiz" aria-labelledby="quizTitle">
+      <div>
+        <h2 id="quizTitle">How well do you know Kerala?</h2>
+        <p class="lede">Six quick questions. No sign-in.</p>
+      </div>
+      <div class="quiz-box" id="quizBox"></div>
+    </section>
+
+    <section class="add" id="add" aria-labelledby="addTitle">
+      <div class="wrap add-grid">
+        <div>
+          <h2 id="addTitle">Put your business on the street</h2>
+          <p>Send us the details. We check each listing before it goes up.</p>
+        </div>
+        <form id="addForm">
+          <label>Business name <input name="name" required></label>
+          <label>Category <select name="category" id="addCat" required></select></label>
+          <label>City <input name="city" required placeholder="Abbotsford, BC"></label>
+          <label>Phone <input name="phone" type="tel" required></label>
+          <label class="wide">Website or Instagram (optional) <input name="website"></label>
+          <label class="wide">What do you offer? <textarea name="about" rows="3" required></textarea></label>
+          <label class="trap" aria-hidden="true">Leave this empty <input name="trap" tabindex="-1" autocomplete="off"></label>
+          <button type="submit">Send request</button>
+          <p class="wide form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><strong data-site-name>Y Pages</strong><br>Malayali-owned businesses across Canada.</p>
+    <p><a id="footEmail" href="#add">Email us</a></p>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="dName">
+    <button class="close" id="closeDetail">Close</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
