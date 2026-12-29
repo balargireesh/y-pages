@@ -9,6 +9,7 @@ const ICONS = {
   tools: "M8 8h22v9H8zM30 12h9v10H22v7M19 29h6v13h-6z"
 };
 
+let phase = "loading"; // loading, ready or failed
 const PAGE = 8;
 const state = { q: "", cat: "", city: "", shown: PAGE };
 
@@ -30,14 +31,16 @@ nav.onclick = (e) => e.target.closest("a") && setMenu(false);
 
 /* Filters */
 function buildFilters() {
+const chosen = $("city").value;
 const cities = [...new Set(LISTINGS.map((l) => l.city))].sort();
 $("city").innerHTML = `<option value="">all of Canada</option>` + cities.map((c) => `<option>${esc(c)}</option>`).join("");
+$("city").value = cities.includes(chosen) ? chosen : "";
 
 $("shops").innerHTML = CATEGORIES.map((c) => {
   const n = LISTINGS.filter((l) => l.category === c.id).length;
   return `<button class="shop" data-cat="${esc(c.id)}" aria-pressed="false">
     <span class="sign">${esc(c.name)}</span><span class="awning"></span>
-    <span class="window"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${ICONS[c.icon] || ICONS.home}"/></svg>${n} listed</span>
+    <span class="window"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${ICONS[c.icon] || ICONS.home}"/></svg>${phase === "ready" ? `${n} listed` : "&nbsp;"}</span>
   </button>`;
 }).join("");
 }
@@ -59,15 +62,18 @@ function render() {
   const found = matches();
   $("listTitle").textContent = state.cat ? catName(state.cat) : "All businesses";
   $("count").textContent = `${found.length} ${found.length === 1 ? "business" : "businesses"} in ${state.city || "Canada"}` + (state.q ? ` matching “${state.q}”` : "");
+  if (phase !== "ready") $("count").textContent = phase === "loading" ? "Loading businesses…" : "";
   $("clear").hidden = !(state.q || state.cat || state.city);
   $("more").hidden = found.length <= state.shown;
   $("results").innerHTML = found.slice(0, state.shown).map((l) => `
     <li class="listing">
       <div><h3><button data-open="${LISTINGS.indexOf(l)}">${esc(l.name)}</button>${l.featured ? '<span class="tag">Featured</span>' : ""}</h3>
-      <p class="about">${esc(l.about)}</p></div>
+      <p class="about">${esc(l.about)}</p>${safeUrl(l.website) ? `<a href="${safeUrl(l.website)}" target="_blank" rel="noopener">Visit website</a>` : ""}</div>
       <p>${esc(catName(l.category))}<br>${esc(l.city)}</p>
       <a class="call" href="${telLink(l.phone)}">Call ${esc(l.phone)}</a>
-    </li>`).join("") || `<li class="empty">Nobody here yet. Try another city or a shorter search, or <a href="#add">list your business</a>.</li>`;
+    </li>`).join("") || (phase === "loading" ? '<li class="empty">Getting the latest businesses…</li>'
+      : phase === "failed" ? '<li class="empty">The listings didn’t load. <button class="plain" id="retry">Try again</button></li>'
+      : `<li class="empty">Nobody here yet. Try another city or a shorter search, or <a href="#add">list your business</a>.</li>`);
   document.querySelectorAll(".shop").forEach((s) => s.setAttribute("aria-pressed", s.dataset.cat === state.cat));
 }
 
@@ -95,6 +101,7 @@ $("more").onclick = () => { state.shown += PAGE; render(); };
 
 /* Business details */
 $("results").onclick = (e) => {
+  if (e.target.id === "retry") return load();
   const btn = e.target.closest("[data-open]");
   if (!btn) return;
   const l = LISTINGS[btn.dataset.open];
@@ -179,16 +186,17 @@ $("addForm").onsubmit = async (e) => {
   btn.disabled = false;
 };
 
-/* Start */
-(async () => {
-  $("count").textContent = "Loading businesses…";
-  let failed = false;
-  try { LISTINGS.splice(0, LISTINGS.length, ...(await Store.published())); }
-  catch (err) { failed = true; LISTINGS.length = 0; }
+/* Start: draw the page straight away, then fill in businesses when they arrive */
+function show(list, next) {
+  LISTINGS.splice(0, LISTINGS.length, ...list);
+  phase = next;
   buildFilters();
   render();
-  if (failed) {
-    $("count").textContent = "";
-    $("results").innerHTML = '<li class="empty">The listings didn’t load. Refresh the page to try again.</li>';
-  }
-})();
+}
+async function load() {
+  const saved = Store.lastSeen();
+  show(saved || [], saved ? "ready" : "loading");
+  try { show(await Store.published(), "ready"); }
+  catch (err) { if (!saved) show([], "failed"); }
+}
+load();

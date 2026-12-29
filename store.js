@@ -27,14 +27,33 @@ const Store = (() => {
     if (!out.ok) throw new Error(out.error || "Something went wrong");
     return out.data;
   }
+  const SEEN = "ypages-last-seen";
+  async function getList() {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
+    try { return await fetch(SITE.api, { signal: stop.signal }).then(answer); }
+    finally { clearTimeout(timer); }
+  }
   // Plain text keeps the browser from sending a preflight, which Apps Script can't answer.
   const post = (action, item) => fetch(SITE.api, { method: "POST", body: JSON.stringify({ action, item, password }) }).then(answer);
 
   return {
     mode,
     setPassword(p) { password = p; },
+    // Businesses from this visitor's last visit, shown while the latest ones load.
+    lastSeen() {
+      if (mode !== "live") return null;
+      try {
+        const list = JSON.parse(localStorage.getItem(SEEN));
+        return Array.isArray(list) && list.length ? list : null;
+      } catch (e) { return null; }
+    },
     async published() {
-      if (mode === "live") return fetch(SITE.api).then(answer);
+      if (mode === "live") {
+        const list = await getList().catch(getList); // one retry for a slow or dropped connection
+        try { localStorage.setItem(SEEN, JSON.stringify(list)); } catch (e) {}
+        return list;
+      }
       if (mode === "email") return [...LISTINGS];
       return readLocal().filter((l) => l.status === "approved");
     },
